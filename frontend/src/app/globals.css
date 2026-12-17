@@ -1,0 +1,110 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* ===== MERCATO LIGHT EDITORIAL THEME TOKENS (WARM TERRACOTTA) ===== */
+  --clr-bg-base: #F6F5F1;
+  --clr-bg-elevated: #FFFFFF;
+  --clr-bg-surface: #EFECE5;
+  --clr-bg-subtle: #E8E4DB;
+  --clr-img-frame: #F2F0EA;
+
+  --clr-accent: #B44B2A;
+  --clr-accent-hover: #963C20;
+  --clr-accent-active: #7A2F18;
+  --clr-accent-light: #CE5C38;
+  --clr-accent-muted: #F9EAE5;
+  --clr-accent-soft: rgba(180, 75, 42, 0.10);
+  --clr-accent-border: rgba(180, 75, 42, 0.28);
+
+  --clr-text-primary: #16181D;
+  --clr-text-secondary: #4D525E;
+  --clr-text-muted: #646A76;
+  --clr-text-on-accent: #FFFFFF;
+
+  --clr-border: #E4E0D7;
+  --clr-border-strong: #CFC9BC;
+  --clr-border-accent: rgba(180, 75, 42, 0.30);
+
+  --clr-success: #0F766E;
+  --clr-danger: #BE123C;
+  --clr-warning: #B45309;
+  --clr-info: #1D4ED8;
+}
+
+/* ===== MERCATO DARK EDITORIAL THEME TOKENS ===== */
+html.dark {
+  color-scheme: dark;
+  --clr-bg-base: #111317;
+  --clr-bg-elevated: #181B21;
+  --clr-bg-surface: #20242C;
+  --clr-bg-subtle: #282D37;
+  --clr-img-frame: #1F232B;
+
+  --clr-accent: #E06B46;
+  --clr-accent-hover: #C85734;
+  --clr-accent-active: #A94627;
+  --clr-accent-light: #F0825F;
+  --clr-accent-muted: rgba(224, 107, 70, 0.16);
+  --clr-accent-soft: rgba(224, 107, 70, 0.14);
+  --clr-accent-border: rgba(224, 107, 70, 0.38);
+
+  --clr-text-primary: #F3F4F6;
+  --clr-text-secondary: #B8C0CC;
+  --clr-text-muted: #8B94A3;
+  --clr-text-on-accent: #FFFFFF;
+
+  --clr-border: #2B313C;
+  --clr-border-strong: #3C4454;
+  --clr-border-accent: rgba(224, 107, 70, 0.42);
+}
+
+@theme inline {
+  --color-canvas: var(--clr-bg-base);
+  --color-surface: var(--clr-bg-elevated);
+  --color-elevated: var(--clr-bg-surface);
+  --color-subtle: var(--clr-bg-subtle);
+  --color-frame: var(--clr-img-frame);
+  --color-line: var(--clr-border);
+  --color-line-strong: var(--clr-border-strong);
+  --color-ink: var(--clr-text-primary);
+  --color-ink-secondary: var(--clr-text-secondary);
+  --color-ink-muted: var(--clr-text-muted);
+  --color-brand: var(--clr-accent);
+  --color-brand-hover: var(--clr-accent-hover);
+  --color-brand-active: var(--clr-accent-active);
+  --color-brand-ink: var(--clr-accent-hover);
+  --color-brand-muted: var(--clr-accent-muted);
+
+  --font-sans: var(--font-manrope), var(--font-cairo), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-cairo), var(--font-manrope), system-ui, sans-serif;
+}
+
+* {
+  border-color: var(--clr-border);
+}
+
+body {
+  background-color: var(--clr-bg-base);
+  color: var(--clr-text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+.shadow-card {
+  box-shadow: 0 1px 2px rgba(22, 24, 29, 0.05);
+}
+
+.shadow-card-hover {
+  box-shadow: 0 8px 22px rgba(22, 24, 29, 0.09);
+}
+
+.shadow-brand {
+  box-shadow: 0 2px 8px rgba(180, 75, 42, 0.25);
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "mercato-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mercato — Multi-Tenant Commerce SaaS & B2B Workspaces (Laravel 12 Modular Monolith + PostgreSQL RLS + Next.js App Router)",
+  "scripts": {
+    "dev:backend": "php -d extension=pdo_pgsql -d extension=pgsql -S 127.0.0.1:8000 -t backend/public backend/router.php",
+    "dev:frontend": "npm run dev --prefix frontend -- --port 3000",
+    "test:backend": "php -d extension=pdo_pgsql -d extension=pgsql backend/vendor/bin/pest --configuration=backend/phpunit.xml",
+    "arch:check": "php -d extension=pdo_pgsql backend/vendor/bin/deptrac analyse --config-file=backend/architecture/deptrac.layers.yaml && php -d extension=pdo_pgsql backend/vendor/bin/deptrac analyse --config-file=backend/architecture/deptrac.modules.yaml && php -d extension=pdo_pgsql backend/vendor/bin/phpstan analyse --configuration=backend/phpstan.neon --memory-limit=1G",
+    "db:migrate": "php -d extension=pdo_pgsql -d extension=pgsql backend/artisan migrate --force",
+    "db:rls": "php -d extension=pdo_pgsql -d extension=pgsql backend/artisan db:rls",
+    "db:seed": "php -d extension=pdo_pgsql -d extension=pgsql backend/artisan db:seed --force",
+    "db:reset": "php -d extension=pdo_pgsql -d extension=pgsql backend/artisan migrate:fresh --seed --force && php -d extension=pdo_pgsql -d extension=pgsql backend/artisan db:rls",
+    "build:frontend": "npm run build --prefix frontend",
+    "test:e2e": "npx --prefix frontend playwright test --reporter=list"
+  }
+}

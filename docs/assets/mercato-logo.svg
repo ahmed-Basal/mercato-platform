@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 110" width="460" height="110" fill="none">
+  <defs>
+    <linearGradient id="mcBadge" x1="0" y1="0" x2="72" y2="72" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#B44B2A"/>
+      <stop offset="100%" stop-color="#8A351B"/>
+    </linearGradient>
+    <linearGradient id="mcLine" x1="0" y1="0" x2="290" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#B44B2A"/>
+      <stop offset="65%" stop-color="#E06B46"/>
+      <stop offset="100%" stop-color="#E06B46" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="456" height="106" rx="18" fill="#F6F5F1" stroke="#E4E0D7" stroke-width="2"/>
+  <rect x="20" y="19" width="72" height="72" rx="16" fill="url(#mcBadge)"/>
+  <path d="M36 70V40H44L56 58L68 40H76V70H68.5V52L56 69L43.5 52V70H36Z" fill="#FFFFFF"/>
+  <circle cx="77" cy="31" r="4.5" fill="#F9EAE5"/>
+  <text x="110" y="57" font-family="Bricolage Grotesque, Segoe UI, system-ui, sans-serif" font-size="36" font-weight="800" fill="#16181D" letter-spacing="-0.8">Mercato</text>
+  <rect x="110" y="65" width="240" height="3" rx="1.5" fill="url(#mcLine)"/>
+  <text x="110" y="85" font-family="Manrope, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="700" fill="#4D525E" letter-spacing="1.4">MULTI-TENANT COMMERCE SAAS · LARAVEL 12 + NEXT.JS</text>
+</svg>

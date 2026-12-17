@@ -1,0 +1,101 @@
+name: Mercato CI — Architecture, Security, RLS & Full-Stack E2E
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend-gates:
+    name: Laravel 12 — Deptrac, PHPStan L8 & Pest (PostgreSQL 16 RLS)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: mercato_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup PHP 8.3
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: pdo_pgsql, pgsql, mbstring, zip, gd, intl
+          coverage: none
+
+      - name: Install Composer dependencies
+        working-directory: backend
+        run: composer install --prefer-dist --no-interaction
+
+      - name: Create NOBYPASSRLS app role for PostgreSQL RLS verification
+        env:
+          PGPASSWORD: postgres
+        run: |
+          psql -h 127.0.0.1 -U postgres -d mercato_test -c "CREATE ROLE mercato_app LOGIN PASSWORD 'mercato_app_pass' NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS;"
+          psql -h 127.0.0.1 -U postgres -d mercato_test -c "GRANT ALL PRIVILEGES ON DATABASE mercato_test TO mercato_app;"
+          psql -h 127.0.0.1 -U postgres -d mercato_test -c "GRANT USAGE, CREATE ON SCHEMA public TO mercato_app;"
+
+      - name: Configure testing env, run migrations, seed & apply PostgreSQL FORCE RLS
+        working-directory: backend
+        env:
+          DB_CONNECTION: pgsql
+          DB_HOST: 127.0.0.1
+          DB_PORT: 5432
+          DB_DATABASE: mercato_test
+          DB_USERNAME: postgres
+          DB_PASSWORD: postgres
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+          php artisan migrate --force
+          php artisan db:seed --force
+          php artisan db:rls
+
+      - name: Deptrac Layer Boundaries (Clean/Hexagonal)
+        working-directory: backend
+        run: vendor/bin/deptrac analyse --config-file=architecture/deptrac.layers.yaml --no-progress
+
+      - name: Deptrac Module Boundaries (7 Modules)
+        working-directory: backend
+        run: vendor/bin/deptrac analyse --config-file=architecture/deptrac.modules.yaml --no-progress
+
+      - name: PHPStan / Larastan Level 8
+        working-directory: backend
+        run: vendor/bin/phpstan analyse --configuration=phpstan.neon --memory-limit=1G --no-progress
+
+      - name: Pest Full Suite (Architecture + Security + PostgreSQL FORCE RLS + Dual-Layer Stripe + Brevo)
+        working-directory: backend
+        env:
+          DB_HOST: 127.0.0.1
+          DB_DATABASE: mercato_test
+          DB_USERNAME: postgres
+          DB_PASSWORD: postgres
+        run: vendor/bin/pest
+
+  frontend-build:
+    name: Next.js App Router — TypeScript & Production Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install & Build Next.js
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build

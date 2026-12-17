@@ -1,0 +1,70 @@
+deptrac:
+  paths:
+    - ../app/Shared
+    - ../app/Modules
+  layers:
+    - name: SharedKernel
+      collectors:
+        - type: classLike
+          value: ^App\\Shared\\Kernel\\.*
+    - name: SharedPlatform
+      collectors:
+        - type: classLike
+          value: ^App\\Shared\\Platform\\.*
+    - name: Contracts
+      collectors:
+        - type: classLike
+          value: ^App\\Modules\\[^\\]+\\Contracts\\.*
+    - name: Domain
+      collectors:
+        - type: classLike
+          value: ^App\\Modules\\[^\\]+\\Domain\\.*
+    - name: Application
+      collectors:
+        - type: classLike
+          value: ^App\\Modules\\[^\\]+\\Application\\.*
+    - name: Infrastructure
+      collectors:
+        - type: classLike
+          value: ^App\\Modules\\[^\\]+\\Infrastructure\\.*
+    - name: Interface
+      collectors:
+        - type: classLike
+          value: ^App\\Modules\\[^\\]+\\Interface\\.*
+    - name: Framework
+      collectors:
+        - type: classLike
+          value: ^(Illuminate|Symfony|Firebase|Stripe)\\.*
+  ruleset:
+    SharedKernel: []
+    Contracts:
+      - SharedKernel
+    Domain:
+      - SharedKernel
+    Application:
+      - SharedKernel
+      - SharedPlatform
+      - Contracts
+      - Domain
+      - Framework
+    Infrastructure:
+      - SharedKernel
+      - SharedPlatform
+      - Contracts
+      - Domain
+      - Application
+      - Framework
+    Interface:
+      - SharedKernel
+      - SharedPlatform
+      - Contracts
+      - Domain
+      - Application
+      - Framework
+    SharedPlatform:
+      - SharedKernel
+      - Contracts
+      - Domain
+      - Application
+      - Infrastructure
+      - Framework

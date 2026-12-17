@@ -1,0 +1,86 @@
+deptrac:
+  paths:
+    - ../app/Modules
+    - ../app/Shared
+  layers:
+    - name: Shared
+      collectors:
+        - type: classLike
+          value: ^App\\Shared\\.*
+    - name: Contracts
+      collectors:
+        - type: classLike
+          value: ^App\\Modules\\[^\\]+\\Contracts\\.*
+    - name: Tenancy
+      collectors:
+        - type: classLike
+          value: ^App\\Modules\\Tenancy\\(Domain|Application|Infrastructure|Interface)\\.*
+    - name: Billing
+      collectors:
+        - type: classLike
+          value: ^App\\Modules\\Billing\\(Domain|Application|Infrastructure|Interface)\\.*
+    - name: Organizations
+      collectors:
+        - type: classLike
+          value: ^App\\Modules\\Organizations\\(Domain|Application|Infrastructure|Interface)\\.*
+    - name: Identity
+      collectors:
+        - type: classLike
+          value: ^App\\Modules\\Identity\\(Domain|Application|Infrastructure|Interface)\\.*
+    - name: Catalog
+      collectors:
+        - type: classLike
+          value: ^App\\Modules\\Catalog\\(Domain|Application|Infrastructure|Interface)\\.*
+    - name: Commerce
+      collectors:
+        - type: classLike
+          value: ^App\\Modules\\Commerce\\(Domain|Application|Infrastructure|Interface)\\.*
+    - name: Governance
+      collectors:
+        - type: classLike
+          value: ^App\\Modules\\Governance\\(Domain|Application|Infrastructure|Interface)\\.*
+    - name: External
+      collectors:
+        - type: classLike
+          value: ^(Illuminate|Symfony|Firebase|Stripe|Carbon)\\.*
+  ruleset:
+    Contracts:
+      - Shared
+    Tenancy:
+      - Shared
+      - Contracts
+      - External
+    Billing:
+      - Shared
+      - Contracts
+      - External
+    Organizations:
+      - Shared
+      - Contracts
+      - External
+    Identity:
+      - Shared
+      - Contracts
+      - External
+    Catalog:
+      - Shared
+      - Contracts
+      - External
+    Commerce:
+      - Shared
+      - Contracts
+      - External
+    Governance:
+      - Shared
+      - Contracts
+      - External
+    Shared:
+      - Contracts
+      - Tenancy
+      - Billing
+      - Organizations
+      - Identity
+      - Catalog
+      - Commerce
+      - Governance
+      - External

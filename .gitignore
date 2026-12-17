@@ -1,0 +1,16 @@
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+.env
+backend/.env
+frontend/.env.local
+frontend/.next/
+frontend/playwright-report/
+frontend/test-results/
+backend/vendor/
+backend/storage/logs/*.log
+backend/bootstrap/cache/*.php
+!backend/bootstrap/cache/.gitignore
+backend/.deptrac.cache
+backend/.phpunit.result.cache
