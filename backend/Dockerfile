@@ -22,9 +22,11 @@ RUN composer install --no-dev --optimize-autoloader --no-interaction --no-script
 
 COPY . .
 RUN composer dump-autoload --optimize \
+    && sed -i 's/\r$//' /var/www/html/docker-entrypoint.sh \
+    && chmod +x /var/www/html/docker-entrypoint.sh \
     && mkdir -p storage/framework/cache storage/framework/sessions storage/framework/views storage/logs bootstrap/cache public/uploads \
     && chmod -R 775 storage bootstrap/cache public/uploads
 
 EXPOSE 8000
 
-CMD ["sh", "-c", "php artisan migrate --force && php artisan db:rls && php -r \"require 'vendor/autoload.php'; \\$a=require 'bootstrap/app.php'; \\$a->make(Illuminate\\Contracts\\Console\\Kernel::class)->bootstrap(); exit(Illuminate\\Support\\Facades\\DB::table('tenants')->count() === 0 ? 0 : 1);\" && php artisan db:seed --force || true; php artisan serve --host=0.0.0.0 --port=${PORT:-8000}"]
+CMD ["/var/www/html/docker-entrypoint.sh"]
