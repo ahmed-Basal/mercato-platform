@@ -10,6 +10,11 @@
 </p>
 
 <p align="center">
+  <strong>Live Storefront & Admin:</strong> <a href="https://mercato-web.vercel.app">https://mercato-web.vercel.app</a> ·
+  <strong>Live Laravel 12 API:</strong> <a href="https://mercato-api-production.up.railway.app/api/v1/health">https://mercato-api-production.up.railway.app</a>
+</p>
+
+<p align="center">
   <img src="https://img.shields.io/badge/PHP-8.3%2B-777BB4?style=flat-square&logo=php&logoColor=white" alt="PHP 8.3+" />
   <img src="https://img.shields.io/badge/Laravel-12_Modular_Monolith-FF2D20?style=flat-square&logo=laravel&logoColor=white" alt="Laravel 12" />
   <img src="https://img.shields.io/badge/PostgreSQL-FORCE_RLS-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL RLS" />
